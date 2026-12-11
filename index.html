@@ -1,0 +1,63 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الكاميرا</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 24px;
+      background-color: #f5f5f5;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    video {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 10px;
+      background: #000;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>تشغيل الكاميرا بإذن المستخدم</h2>
+  <p>اضغط على الزر بالأسفل ثم وافق على نافذة صلاحية الكاميرا في المتصفح.</p>
+
+  <button id="startBtn" type="button">السماح بتشغيل الكاميرا</button>
+  <p id="msg"></p>
+  <video id="cameraView" autoplay playsinline></video>
+
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const msg = document.getElementById("msg");
+    const cameraView = document.getElementById("cameraView");
+
+    startBtn.addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        msg.textContent = "المتصفح لا يدعم تشغيل الكاميرا هنا.";
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" },
+          audio: false
+        });
+        cameraView.srcObject = stream;
+        cameraView.style.display = "block";
+        msg.textContent = "تم تشغيل الكاميرا بعد موافقتك.";
+      } catch (error) {
+        msg.textContent = "تم رفض الإذن أو لم يتم السماح بالوصول إلى الكاميرا.";
+      }
+    });
+  </script>
+</body>
+</html>
+
